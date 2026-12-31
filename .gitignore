@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Cleaner auto-saved outputs and audio
+output/
+abc_cleaner_output/
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
