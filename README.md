@@ -18,6 +18,7 @@ Songs in 5/4, 7/4 or 9/4 should be expected to give an unusable YuE2 cover in mo
 - [Requirements](#requirements)
 - [Install (ComfyUI)](#install-comfyui)
 - [Install from GitHub](#install-from-github)
+  - [Load the example workflow](#load-the-example-workflow)
 - [Workflow (covers)](#workflow-covers)
   - [Offset policy](#offset-policy)
   - [Node inputs](#node-inputs)
@@ -93,7 +94,7 @@ The official `sheetsage2_bf16.safetensors` encoder is loaded with ComfyUI's **Lo
 
 ## Install from GitHub
 
-This repository is the `abc_cleaner` folder. SheetSage2 and YuE2 are **not** included: they are ComfyUI's own built-in nodes (**SheetSage2 Audio to ABC**, **Load Audio Encoder** and **YuE2 Generate Music**), so you need a ComfyUI version that has them (v0.37.0 or newer, see [Requirements](#requirements)) and the `sheetsage2_bf16.safetensors` encoder.
+This repository is the node folder that goes in `ComfyUI/custom_nodes/`. SheetSage2 and YuE2 are **not** included: they are ComfyUI's own built-in nodes (**SheetSage2 Audio to ABC**, **Load Audio Encoder** and **YuE2 Generate Music**), so you need a ComfyUI version that has them (v0.37.0 or newer, see [Requirements](#requirements)) and the `sheetsage2_bf16.safetensors` encoder.
 
 **With git** (recommended, easy to update later):
 
@@ -108,9 +109,21 @@ This repository is the `abc_cleaner` folder. SheetSage2 and YuE2 are **not** inc
 
 To update later, open a terminal in `ComfyUI/custom_nodes/abc_cleaner/` and run `git pull`, then restart ComfyUI and press Ctrl+F5.
 
-**Without git:** on the GitHub page, click **Code → Download ZIP**. Extract it and rename the extracted folder (GitHub names it `SheetSage2-multipass-abc-cleaner-for-ComfyUI-main`) to `abc_cleaner`, then move it into `ComfyUI/custom_nodes/`. You should end up with `ComfyUI/custom_nodes/abc_cleaner/__init__.py`. Then restart ComfyUI and press Ctrl+F5.
+**Without git:** on the GitHub page, click **Code → Download ZIP** and extract it. Open the extracted folder until you reach the one that directly holds `README.md`, `__init__.py` and `comfy_node`, and move that folder into `ComfyUI/custom_nodes/`. You don't need to rename it: the default name GitHub gives it (`SheetSage2-multipass-abc-cleaner-for-ComfyUI-main`) works fine. Check that you have `ComfyUI/custom_nodes/<folder>/comfy_node/__init__.py` (not nested one level deeper). Then restart ComfyUI and press Ctrl+F5.
+
+**Only one copy:** keep just one copy of the cleaner in `custom_nodes`. If you install a new copy under a different folder name, move or delete the old one first, and keep any backup outside `custom_nodes`, or ComfyUI may load the wrong copy.
 
 If you are updating from an older version, also see steps 4 and 5 of [Install (ComfyUI)](#install-comfyui) about re-adding the node in saved workflows.
+
+### Load the example workflow
+
+The ready-made workflow is `example_workflows/sheetsage2_cleaner_v0_13_10.json`, with **ABC Cleaner Advanced Settings** already wired in. Any of these works:
+
+- **Drag and drop:** drag the `.json` file onto the ComfyUI page.
+- **Templates:** newer ComfyUI versions list a custom node's `example_workflows` automatically under **Workflow → Browse Templates**.
+- **Workflows sidebar:** copy the `.json` into `ComfyUI/user/default/workflows/` and it appears in the **Workflows** list in the sidebar.
+
+Then pick your song in the **Load Audio** node (the workflow has a placeholder name, `your_song.mp3`) and click Run.
 
 ## Workflow (covers)
 
@@ -250,6 +263,8 @@ abc, report = stitch_abc(half1_text, half2_text, overlap_s=12.0, min_score=0.6, 
 
 ## Tests
 
+The test suite is not included in this GitHub repository. The notes below describe how the cleaner was tested during development.
+
 ```bash
 python3 tests/run_tests.py          # whole suite
 python3 tests/test_v10.py           # 0.10.0 checks only
@@ -344,7 +359,7 @@ The cleaner was developed and tested on the songs below, from the 1950s to the 2
 | Pride and Joy | Stevie Ray Vaughan | Shuffle / swing feel, split vs normal mode | 0.13.7 |
 | Piano Man | Billy Joel | 3/4 waltz read as 3/4 and 6/8 by different passes | 0.13.4 |
 | Blitzkrieg Bop | Ramones | Very fast tempo (175 BPM) | 0.13.4 |
-| Girls Just Want to Have Fun | Cyndi Lauper | High female vocal | 0.13.4 |
+| Girls Just Want to Have Fun | Cyndi Lauper | High female vocal. Passed on 0.13.10 (fresh GitHub install): `instrumental_output = melody as instrument` gave a fair instrumental cover even without `[instrumental]` in the lyrics | 0.13.10 |
 | Eight Days a Week | The Beatles | Fade-in opening | 0.13.4 |
 | Wish You Were Here | Pink Floyd | Minute-long quiet radio intro, halves read 4/4 and 2/4 | 0.13.5 |
 | Money | Pink Floyd | 7/4 odd meter, cash-register intro | 0.13.5 |
@@ -498,7 +513,7 @@ Version numbers: since 0.13.3 the builds use alpha/beta numbers 0.xx.x. Older no
 
 ## New in 0.13.2
 
-**After updating: delete the node and add it again** in each saved workflow (then reconnect it and save). Saved workflows remember widget values by position, and 0.13.2 moved the basic settings to the top and removed two widgets, so an old node would get shuffled values. Or simply load `example_workflows/sheetsage2_cleaner_v13_2.json`.
+**After updating: delete the node and add it again** in each saved workflow (then reconnect it and save). Saved workflows remember widget values by position, and 0.13.2 moved the basic settings to the top and removed two widgets, so an old node would get shuffled values. Or simply load the current example workflow, `example_workflows/sheetsage2_cleaner_v0_13_10.json`.
 
 - **Grade line at the very top of the report**: `Grade: Excellent` / Very good / Good / Acceptable / Questionable / Poor, plus one plain-English sentence. The weakest of these checks decides it: warnings (none = best; only "Okay to ignore" ones = Good at most), the join of the two halves (split mode only: 0.90 / 0.85 / 0.80 / 0.70 / 0.60), the tempo check (ABC length vs the song: within 1 bar or 1%, 2 bars or 2%, 4 bars or 4%, whichever is kinder; since 0.13.6 a length the tempo check calls OK never makes the grade worse than Good, and padding of short bars is not counted against it) and weak bars (bars with 2 or fewer of 5 passes agreeing: 2% / 5% / 10% / 15%).
 - **"Set YuE2 max_duration to at least X seconds"** near the top (ABC length + 5 s, rounded up). The max_duration widget is gone; the CLI still accepts `--max-duration`.
