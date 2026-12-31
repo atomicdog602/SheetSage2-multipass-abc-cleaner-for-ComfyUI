@@ -344,7 +344,7 @@ The cleaner was developed and tested on the songs below, from the 1950s to the 2
 | Pride and Joy | Stevie Ray Vaughan | Shuffle / swing feel, split vs normal mode | 0.13.7 |
 | Piano Man | Billy Joel | 3/4 waltz read as 3/4 and 6/8 by different passes | 0.13.4 |
 | Blitzkrieg Bop | Ramones | Very fast tempo (175 BPM) | 0.13.4 |
-| Cyndi Lauper song (high female vocal) | Cyndi Lauper | High female vocal | 0.13.4 |
+| Girls Just Want to Have Fun | Cyndi Lauper | High female vocal | 0.13.4 |
 | Eight Days a Week | The Beatles | Fade-in opening | 0.13.4 |
 | Wish You Were Here | Pink Floyd | Minute-long quiet radio intro, halves read 4/4 and 2/4 | 0.13.5 |
 | Money | Pink Floyd | 7/4 odd meter, cash-register intro | 0.13.5 |
@@ -355,7 +355,7 @@ The cleaner was developed and tested on the songs below, from the 1950s to the 2
 | Live and Let Die | Wings / Paul McCartney | Half read at half tempo in 2/4, real 3/4 bars, ringing ending, instrumental output | 0.13.9 |
 | Red House | Jimi Hendrix | 6/8 blues, expressive guitar intro, nearly empty vocal line, % section markers, lyrics | 0.13.9 |
 | Man in the Mirror | Michael Jackson | Dense gospel choir and overlapping vocals | 0.13.7 |
-| Perfect | (artist not recorded) | Meter and rhythm batch | 0.13.7 |
+| Perfect | Ed Sheeran | Meter and rhythm batch | 0.13.7 |
 | House of the Rising Sun | traditional (The Animals) | 6/8 written as 3/4 | 0.13.7 |
 | Love on the Brain | Rihanna | Meter and rhythm batch | 0.13.7 |
 | Three Little Birds | Bob Marley & The Wailers | Reggae feel | 0.13.7 |
