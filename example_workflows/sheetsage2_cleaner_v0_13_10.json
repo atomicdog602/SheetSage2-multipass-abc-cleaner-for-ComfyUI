@@ -1,0 +1,504 @@
+{
+  "id": "1b103921-a2b1-48ea-b25f-37cc9a886099",
+  "revision": 0,
+  "last_node_id": 9,
+  "last_link_id": 8,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "AudioEncoderLoader",
+      "pos": [
+        40,
+        120
+      ],
+      "size": [
+        360,
+        60
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "localized_name": "AUDIO_ENCODER",
+          "name": "AUDIO_ENCODER",
+          "type": "AUDIO_ENCODER",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AudioEncoderLoader"
+      },
+      "widgets_values": [
+        "sheetsage2_bf16.safetensors"
+      ],
+      "title": "Load Audio Encoder (SheetSage2)"
+    },
+    {
+      "id": 2,
+      "type": "LoadAudio",
+      "pos": [
+        40,
+        240
+      ],
+      "size": [
+        360,
+        140
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        "your_song.mp3",
+        null,
+        ""
+      ],
+      "title": "Load Audio (your song)"
+    },
+    {
+      "id": 3,
+      "type": "SheetSage2MultiPassABCCleaner",
+      "pos": [
+        460,
+        120
+      ],
+      "size": [
+        400,
+        390
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio_encoder",
+          "name": "audio_encoder",
+          "type": "AUDIO_ENCODER",
+          "link": 1
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 2
+        },
+        {
+          "localized_name": "advanced_settings",
+          "name": "advanced_settings",
+          "type": "SHEETSAGE_CLEANER_ADVANCED",
+          "shape": 7,
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "abc",
+          "name": "abc",
+          "type": "STRING",
+          "links": [
+            3
+          ],
+          "shape": 6
+        },
+        {
+          "localized_name": "report",
+          "name": "report",
+          "type": "STRING",
+          "links": [
+            4
+          ]
+        },
+        {
+          "localized_name": "raw_passes",
+          "name": "raw_passes",
+          "type": "STRING",
+          "links": [
+            5
+          ]
+        },
+        {
+          "localized_name": "lyric_tags",
+          "name": "lyric_tags",
+          "type": "STRING",
+          "links": [
+            6
+          ]
+        },
+        {
+          "localized_name": "abc_yue2",
+          "name": "abc_yue2",
+          "type": "STRING",
+          "links": [
+            7
+          ],
+          "shape": 6
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SheetSage2MultiPassABCCleaner"
+      },
+      "widgets_values": [
+        "full",
+        5,
+        120,
+        false,
+        true,
+        0,
+        true,
+        "sing",
+        true,
+        "",
+        true
+      ],
+      "title": "SheetSage2 Song to ABC (cleaned, multi-pass)"
+    },
+    {
+      "id": 4,
+      "type": "PreviewAny",
+      "pos": [
+        1400,
+        40
+      ],
+      "size": [
+        420,
+        340
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "source",
+          "name": "source",
+          "type": "*",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "title": "Cleaned ABC"
+    },
+    {
+      "id": 5,
+      "type": "PreviewAny",
+      "pos": [
+        920,
+        40
+      ],
+      "size": [
+        440,
+        620
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "source",
+          "name": "source",
+          "type": "*",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "title": "Report"
+    },
+    {
+      "id": 6,
+      "type": "PreviewAny",
+      "pos": [
+        920,
+        700
+      ],
+      "size": [
+        440,
+        300
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "source",
+          "name": "source",
+          "type": "*",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "title": "Raw ABC Passes"
+    },
+    {
+      "id": 7,
+      "type": "PreviewAny",
+      "pos": [
+        1400,
+        800
+      ],
+      "size": [
+        420,
+        220
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "source",
+          "name": "source",
+          "type": "*",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "title": "Lyric Tags"
+    },
+    {
+      "id": 8,
+      "type": "PreviewAny",
+      "pos": [
+        1400,
+        420
+      ],
+      "size": [
+        420,
+        340
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "source",
+          "name": "source",
+          "type": "*",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "title": "Cleaned YuE2 ABC"
+    },
+    {
+      "id": 9,
+      "type": "SheetSage2CleanerAdvanced",
+      "pos": [
+        40,
+        440
+      ],
+      "size": [
+        360,
+        580
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "localized_name": "advanced_settings",
+          "name": "advanced_settings",
+          "type": "SHEETSAGE_CLEANER_ADVANCED",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SheetSage2CleanerAdvanced"
+      },
+      "widgets_values": [
+        4,
+        2000,
+        1,
+        -1,
+        12,
+        0.6,
+        "best_guess",
+        true,
+        false,
+        true,
+        false,
+        true,
+        0,
+        true,
+        true,
+        4,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "title": "ABC Cleaner Advanced Settings"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      3,
+      0,
+      "AUDIO_ENCODER"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      1,
+      "AUDIO"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      4,
+      3,
+      1,
+      5,
+      0,
+      "STRING"
+    ],
+    [
+      5,
+      3,
+      2,
+      6,
+      0,
+      "STRING"
+    ],
+    [
+      6,
+      3,
+      3,
+      7,
+      0,
+      "STRING"
+    ],
+    [
+      7,
+      3,
+      4,
+      8,
+      0,
+      "STRING"
+    ],
+    [
+      8,
+      9,
+      0,
+      3,
+      2,
+      "SHEETSAGE_CLEANER_ADVANCED"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "SheetSage2 ABC cleaner v0.13.8 - pick your song in Load Audio, then Run",
+      "bounding": [
+        20,
+        -20,
+        1830,
+        1060
+      ],
+      "color": "#3f789e",
+      "font_size": 22,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7,
+      "offset": [
+        40,
+        60
+      ]
+    },
+    "abc_cleaner_version": "0.13.10"
+  },
+  "version": 0.4
+}
