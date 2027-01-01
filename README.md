@@ -26,6 +26,7 @@ Songs in 5/4, 7/4 or 9/4 should be expected to give an unusable YuE2 cover in mo
 - [CLI and library](#cli-and-library)
 - [Tests](#tests)
 - [Tips for good results](#tips-for-good-results)
+- [Polishing the ABC with an AI assistant](#polishing-the-abc-with-an-ai-assistant)
 - [Reading the report](#reading-the-report)
 - [Known limits](#known-limits)
 - [Recent test results](#recent-test-results)
@@ -299,6 +300,31 @@ Overlap faults are injected by `tests/fault_helpers.py`; no test ABC is hand-cor
 - **Set YuE2's max_duration from the report.** Since 0.12.0 the report prints `Recommended YuE2 max_duration: N s` (ABC duration + ~5 s). Since 0.12.1 the warning uses the same +5 s margin: it fires when ABC + 5 s is above the node's `max_duration` and asks for that same number. The one-line verdict at the top repeats it.
 - Keep the YuE2 style text free of a BPM; the ABC's `Q:` already sets the tempo.
 - If a song ends in a mess (SheetSage2 rambling over a fade-out), try `trim_noisy_tail`.
+
+## Polishing the ABC with an AI assistant
+
+The cleaner gets the ABC most of the way there, but a few small hand edits often fix what is left. You don't need to know ABC notation yourself: an AI chat assistant that can read and edit text files (for example Grok, Gemini, Claude or ChatGPT) can make these edits if you give it the ABC file, the cleaner report, and a description of what you heard and at what time in the cover.
+
+During testing, nearly 40 ABC files were edited by hand or written from scratch: about 18 for real covers and original pieces, and the rest as experiments with how YuE2 reads ABC. These are examples of edits that worked or helped:
+
+- Key changes: On Livin' on a Prayer, the last chorus played in the wrong key. Adding the missing key change near bar 104 in both voices put that chorus back in key.
+- Instrumentals: On Wish You Were Here, turning the vocal line into rests while keeping its chords made a backing track. Moving the vocal melody into the instrument line instead made YuE2 play the tune on an instrument without singing.
+- Repeated phrases and chord labels: On Take Five, the opening vocal line duplicated the piano part and many chords were stacked on the same notes. Replacing those vocal bars with rests and removing the chord labels let one render follow the song for a few minutes, whereas the earlier version looped from the start.
+- Unusual time signatures: On Money, the 7/4 riff had been spread across 4/4 bars. Rewriting those sections in 7/4 and keeping the guitar solo in 4/4 gave a usable cover that did not loop.
+- Stutters and short pickup bars: On Rosanna, held notes had been written as fast repeated notes, and the short pickup bars before the choruses had been padded with silence. Merging the repeated notes and restoring the short 2/4 bars helped YuE2 pronounce the name better, though the lyrics still drifted.
+- Original music: An assistant wrote a 90-second piano and violin piece in A minor for a charity commercial from a short description. It later extended the same ABC to about two and a half minutes by adding bars in the middle and keeping the original opening and ending.
+
+An assistant can also spot problems in the ABC:
+
+- Sour notes: On Layla, the recording sits between keys, and the piano coda put melody notes in D-flat over C chords, which sounded harsh. On Penny Lane, an isolated melody note clashed with the chord under it.
+- Wrong octaves: On Fool in the Rain, the opening riff came out an octave too low. On Black Dog, the main riff jumped back and forth by two octaves.
+- Stutters and repeated licks: On Hey Jude, bars 28–29 and 48–49 each repeated the same short lick, which could sound like a stutter around 1:30 and 2:36.
+- Locating a glitch you heard: On Live and Let Die, a stray one-second voice at 1:59 was traced to bar 69, where the two halves of the song were joined and the passes disagreed. A wrong note in the repeating riff at 1:02 was traced to bars 37–42.
+- Padded short bars: On Rosanna, stumbles before each chorus came from real 2-beat pickup bars that had been filled out to 4/4 with silence. Rerunning the cleaner with `inline_odd_meters` fixed those stumbles.
+- Phantom vocals: On Live and Let Die, bar 69 falls at a sudden drop into a quiet instrumental stretch with no vocal notes, and with an empty lyrics box YuE2 slipped in a brief voice there. On Red House, a few stray notes in an otherwise empty vocal line confused YuE2.
+- Arrangement buildup: In the charity piano and violin piece, YuE2 grew more intense and added extra violins. The score was fine; naming the instruments exactly in the style prompt (`chamber duet, solo piano, single solo violin, sparse, intimate, flat dynamics, no vocals`) kept it to one quiet violin.
+
+Ask the assistant to check afterwards that every bar in both voices still adds up to the bar length in `M:` and `L:`. A bar that is too long or too short is the most common way a hand edit breaks a render. Keep a copy of the original ABC so you can compare the two in YuE2 with the same seed.
 
 ## Reading the report
 
